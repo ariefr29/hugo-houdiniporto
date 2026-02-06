@@ -1,0 +1,46 @@
+{{ $imagePath := "" }}
+{{ if .Params.featured_image }}
+    {{ $imagePath = .Params.featured_image | relURL | absURL }}
+{{ else }}
+  {{ $imagePath = .Site.Data.info.profile.avatar | relURL | absURL }}
+{{ end }}
+
+{{ $description := "" }}
+{{ if .IsHome }}
+  {{ with .Site.Params.description }}
+    {{ $description = . | safeHTML }}
+  {{ else }}
+    {{ with .Params.description }}
+      {{ $description = .Description | safeHTML }}
+    {{ else }}
+      {{ $description = .Summary | safeHTML }}
+    {{ end }}
+  {{ end }}
+{{ else }}
+  {{ with .Params.description }}
+    {{ $description = . | safeHTML }}
+  {{ else }}
+    {{ $description = .Summary | safeHTML }}
+  {{ end }}
+{{ end }}
+
+
+<!-- meta google -->
+<meta name="author" content="{{ with .Site.Params.author }}{{ . }}{{ else }}{{ .Site.Data.info.profile.name }}{{ end }}">
+<meta name="description" content="{{ $description }}">
+
+<!-- OGP: Open Graph Protocol -->
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:site_name" content="{{ .Site.Title }}" />
+<meta property="og:title" content="{{ .Title }}" />
+<meta property="og:description" content="{{ $description }}" />
+<meta property="og:image" content="{{ $imagePath }}" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="{{ .Site.LanguageCode }}" />
+
+<!-- Twitter card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:url" content="{{ .Permalink }}" />
+<meta property="twitter:title" content="{{ .Title }}" />
+<meta property="twitter:description" content="{{ $description }}" />
+<meta property="twitter:image" content="{{ $imagePath }}" />

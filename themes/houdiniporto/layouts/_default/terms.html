@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <div class="blog lh-base mt-4">
+    <div class="row row-cols-1 row-cols-sm-2">
+        {{ range .Paginator.Pages }}
+          <a href="{{ .Permalink }}" class="text-body my-3 fs-6 fw-semibold">{{ .Title }}</a>
+        {{ end }}
+    </div><!-- .row -->
+  </div><!-- .blog -->
+
+
+{{ end }}

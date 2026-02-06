@@ -1,0 +1,46 @@
+
+profile:
+  avatar: 'avatar.png'
+  name: 'Mr. Houdini'
+  role: 'Freelance'
+
+sosmed:
+- icon: '<iconify-icon icon="mdi:github"></iconify-icon>'
+  name: 'Github'
+  link: 'https://github.com/username'
+  
+- icon: '<iconify-icon icon="mdi:linkedin"></iconify-icon>'
+  name: 'LinkedIn'
+  link: 'https://www.linkedin.com/in/username'
+
+- icon: '<iconify-icon icon="mdi:facebook"></iconify-icon>'
+  name: 'Facebook'
+  link: 'https://www.facebook.com/username'
+
+- icon: '<iconify-icon icon="ri:twitter-x-line"></iconify-icon>'
+  name: 'X / twitter'
+  link: ''
+
+- icon: '<iconify-icon icon="mdi:instagram"</iconify-icon>'
+  name: 'Instagram'
+  link: 'https://www.instagram.com/username'
+# - icon: ''
+#   name: ''
+#   link: ''
+
+
+contact:
+- icon: '<iconify-icon icon="line-md:email-twotone"></iconify-icon>'
+  name: 'email'
+  text: 'porto@webmail.com'
+
+- icon: '<iconify-icon icon="line-md:phone-call-loop"></iconify-icon>'
+  name: 'phone'
+  text: '628512354666'
+
+- icon: '<iconify-icon icon="line-md:map-marker-alt-loop"></iconify-icon>'
+  name: 'Location'
+  text: 'Jakarta, Indonesia'
+# - icon: ''
+#   name: ''
+#   text: ''

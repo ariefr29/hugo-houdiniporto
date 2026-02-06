@@ -1,0 +1,92 @@
+<h2 class="w-title h4">About Me</h2>
+<div class="text-about mb-4 animate-bottom">
+    {{ .Content }}
+</div><!-- .text-about -->
+
+{{ if .Site.Data.about.service.show }}
+<div class="service my-5" style="line-height: 1.65;">
+  <h3 class="h5 mb-4 text-white"> {{ .Site.Data.about.service.title }} </h3>
+  <div class="d-md-flex flex-md-wrap gap-2">
+    {{ range .Site.Data.about.services }}
+    <div class="col-md-6 d-flex bg-body p-4 rounded-1 animate-zoom" style="border: 1px dashed var(--bs-dark-border-subtle);">
+      <div class="icon me-3 fs-1 text-warning-emphasis">{{ .icon | safeHTML }}</div>
+      <div>
+        <strong class="d-block mb-1">{{ .name }}</strong>
+        <p class="mb-0">{{ .text }}</p>
+      </div>
+    </div><!-- .col-md-6 -->
+    {{ end }}
+  </div><!-- .d-md-flex -->
+</div><!-- .service -->
+{{ end }}
+
+{{ if .Site.Data.about.skill.show }}
+<div class="skill my-5">
+  <h3 class="h5 text-white mb-4">{{ .Site.Data.about.skill.title | default "Skill"}}</h3>
+  <div class="section-title bg-widget p-4 rounded-1 mb-4 animate-left">
+    <p class="mb-0">{{ .Site.Data.about.skill.textTitle | default "click the bar to see more details" }}</p>
+  </div><!-- .section-title -->
+    
+    <div class="accordion-skill animate-top">
+        {{ $index := 0 }}
+        {{ range .Site.Data.about.skills }}
+        {{ $index = add $index 1 }}
+        <div class="item-accordian">
+            <div class="skill-bar collapsed mb-3" data-bs-toggle="collapse" data-bs-target="#panelOpen-{{$index}}">
+                <div class="d-flex mb-2 small"><strong>{{ .name }}</strong><span class="ms-auto">{{ .level }}</span></div>
+                <div class="progress rounded-0">
+                    <div class="progress-bar {{ .level }}"></div>
+                </div>
+            </div>
+            {{ if .show }}
+            <div id="panelOpen-{{$index}}" class="collapse">
+                <ul>
+                    {{ range .show }}
+                    <li>{{ .text | safeHTML }}</li>
+                    {{ end }}
+                </ul>
+            </div>
+            {{ end }}
+        </div><!-- .item-accordian -->
+        {{ end }}
+    </div><!-- .accordion-skill -->
+    <div class="teknologi"></div>
+</div><!-- .skill -->
+{{ end }}
+
+
+{{ if .Site.Data.about.testimoni.show }}
+<section id="testimonials" class="bg-dark py-5 my-4">
+    <div class="container">
+      <h3 class="text-center text-light mb-4">{{ .Site.Data.about.testimoni.title | default "Client Testimonials" }}</h3>
+      <div class="row">
+        <div id="carouselTestimoni" class="carousel slide">
+          <div class="carousel-inner">
+            {{ range $index, $client := .Site.Data.about.client }}
+            <div class="carousel-item{{ if eq $index 0 }} active{{ end }}">
+              <div class="testimonial bg-dark text-light p-4 rounded-1 mb-3">
+                <p>"{{ $client.text }}"</p>
+                <div class="d-flex align-items-center">
+                  <img src="{{ $client.img | default "no-image.webp" | relURL | absURL }}" class="rounded-circle me-3" alt="Client Photo">
+                  <div>
+                    <strong class="d-block mb-0 text-white h6 fw-semibold">{{ $client.name | default "Anonim" }}</strong>
+                    <small class="text-muted d-block">{{ $client.role }}</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {{ end }}
+          </div><!-- .carousel-inner -->
+          <button class="caricon carousel-control-prev" type="button" data-bs-target="#carouselTestimoni" data-bs-slide="prev" style="right: var(--widthright);">
+            <iconify-icon icon="grommet-icons:form-previous" width="24" height="24"></iconify-icon>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="caricon carousel-control-next" type="button" data-bs-target="#carouselTestimoni" data-bs-slide="next">
+            <iconify-icon icon="grommet-icons:form-next" width="24" height="24"></iconify-icon>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div><!-- #carouselTestimoni -->
+      </div>
+    </div>
+</section><!-- testimonials -->
+{{ end }}

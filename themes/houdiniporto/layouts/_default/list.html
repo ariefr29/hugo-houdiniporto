@@ -1,0 +1,54 @@
+{{ define "main" }}
+  <div class="blog lh-base mt-4">
+    <div class="row row-cols-1 row-cols-sm-2">
+        {{ $paginator := .Paginate (.Paginator.Pages) }}
+        {{ range $paginator.Pages }}
+        <article class="mb-2 animate-zoom">
+            <a href="{{ .Permalink }}" class="cover d-block ratio ratio-16x9 p-4 mb-3">
+                <img src="{{ .Params.featured_image | default "./no-image.webp" | relURL | absURL }}" alt="{{ .Title }}">
+            </a>            
+            <div class="meta-info mb-4">
+                <div class="small text-secondary mb-1">
+                    <time datetime="{{ .Date }}">{{ .Date.Format "2 January 2006" }}</time>
+                    <span class="mx-1"> • </span>
+                    <span>{{ .ReadingTime }} min read</span>
+                </div>
+                <a href="{{ .Permalink }}" class="text-body text-decoration-none d-block fs-6 fw-semibold">{{ .Title }}</a>
+            </div><!-- .meta-info -->
+        </article>
+        {{ end }}
+    </div><!-- .row -->
+  </div><!-- .blog -->
+
+  {{ if gt $paginator.TotalPages 1 }}
+<nav aria-label="Page navigation example">
+  <ul class="pagination pagination-sm" style="--bs-pagination-active-bg: var(--bs-yellow);--bs-pagination-active-border-color: var(--bs-yellow);--bs-pagination-color: var(--bs-yellow);--bs-pagination-hover-color:var(--bs-yellow);">
+    {{ if .Paginator.HasPrev }}
+    <li class="page-item">
+      <a class="page-link" href="{{ .Paginator.Prev.URL }}" aria-label="Previous">
+        <span aria-hidden="true">&laquo;</span>
+      </a>
+    </li>
+    {{ end }}
+
+    {{ range .Paginator.Pagers }}
+    <li class="page-item {{ if eq .PageNumber $.Paginator.PageNumber }}active{{ end }}" aria-current="page">
+      <a class="page-link" href="{{ .URL }}">{{ .PageNumber }}</a>
+    </li>
+    {{ end }}
+
+    {{ if .Paginator.HasNext }}
+    <li class="page-item">
+      <a class="page-link" href="{{ .Paginator.Next.URL }}" aria-label="Next">
+        <span aria-hidden="true">&raquo;</span>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</nav>
+
+  {{ end }}
+
+
+
+{{ end }}

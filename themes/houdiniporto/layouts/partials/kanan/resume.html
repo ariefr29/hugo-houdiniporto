@@ -1,0 +1,29 @@
+<h2 class="w-title h4">Resume</h2>
+<div class="education mb-4">
+    <h3 class="h5 d-flex align-items-center text-white"><iconify-icon icon="mdi:book-open-blank-variant-outline" class="p-3 text-warning-emphasis me-3 rounded-2"></iconify-icon>Education</h3>
+    <ul class="animate-top">
+        {{ range .Site.Data.resume.education }}
+        <li>
+            <strong>{{ .name }}</strong>
+            <span>{{ .year | safeHTML }}</span>
+            <p>{{ .text | safeHTML }}</p>
+        </li>
+        {{ end }}
+    </ul>
+</div><!-- .education -->
+<div class="education mb-4">
+    <h3 class="h5 d-flex align-items-center text-white"><iconify-icon icon="material-symbols:work-history-outline-rounded" class="p-3 text-warning-emphasis me-3 rounded-2"></iconify-icon>Experience</h3>
+    <ul class="animate-top">
+        {{ range .Site.Data.resume.experience }}
+        <li>
+            <strong>{{ .name }}</strong>
+            <span>{{ .year | safeHTML }}</span>
+            <p>{{ .text | safeHTML }}</p>
+        </li>
+        {{ end }}
+    </ul>
+</div><!-- .education -->
+
+
+
+

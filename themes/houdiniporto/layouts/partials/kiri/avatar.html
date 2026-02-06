@@ -1,0 +1,9 @@
+<div class="poto-profil mb-4 mx-auto">
+    <img src="{{ .Site.Data.info.profile.avatar | relURL | absURL }}" alt="gambar avatar porfile">
+</div><!-- .poto-profil -->
+
+<div class="nama mb-4 text-center font-title">
+    <strong class="h4 d-block mb-1 text-white">{{ .Site.Data.info.profile.name }}</strong>
+    <span>{{ .Site.Data.info.profile.role }}</span>
+</div><!-- .nama -->
+<hr class="border-secondary mb-4 mx-auto">

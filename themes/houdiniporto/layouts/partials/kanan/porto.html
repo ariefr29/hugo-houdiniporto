@@ -1,0 +1,60 @@
+<h2 class="w-title h4">Portfolio</h2>
+<div class="porto-list lh-base">
+    <div class="row row-cols-1 row-cols-sm-2">
+        {{ $index := 0 }}
+        {{ range where .Site.RegularPages "Section" "portfolio"  }}
+        {{ $index = add $index 1 }}
+        <div class="col">
+            <div class="box-porto">
+                <div class="cover ratio ratio-16x9 p-4 mb-3 cursor-pointer">
+                    <img src="{{ .Params.featured_image | default "no-image.webp" | relURL | absURL }}" alt="image {{ .Title }}" data-bs-toggle="modal" data-bs-target="#popup-{{ $index }}">
+                </div>
+                <div class="meta-info mb-4">
+                    <strong class="d-block cursor-pointer" data-bs-toggle="modal" data-bs-target="#popup-{{ $index }}">{{ .Title }}</strong>
+                    <span class="small text-secondary-emphasis">
+                        {{ with .Params.categories | default .Params.tags }}{{ range . }}
+                        {{ . }}
+                        {{ end }}{{ end }}
+                    </span>
+                </div><!-- .meta-info -->
+
+                <!-- Modal -->
+                <div class="modal fade" id="popup-{{ $index }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered max-width">
+                        <div class="modal-content p-4 border-0 rounded-1">
+                            <h3 class="h5 border-bottom border-dark-subtle pb-3 mb-0">{{ .Title }}</h3>
+                            
+                            <div class="d-sm-flex my-3">
+                                <div class="col-sm-4 my-2 d-flex align-items-center small">
+                                    <iconify-icon class="me-1" icon="mage:file-2" width="24" height="24"></iconify-icon>
+                                    <span class="me-1">Project :</span>  
+                                    <strong>{{ .Params.porto.project }}</strong>
+                                </div>
+                                <div class="col-sm-4 my-2 d-flex align-items-center small justify-content-sm-center">
+                                    <iconify-icon class="me-1" icon="mage:edit" width="24" height="24"></iconify-icon>
+                                    <span class="me-1">Made with :</span>  
+                                    <strong>{{ .Params.porto.madewith }}</strong>
+                                </div>
+                                <div class="col-sm-4 my-2 d-flex align-items-center small">
+                                    <iconify-icon class="ms-sm-auto me-1" icon="mage:preview" width="24" height="24"></iconify-icon>
+                                    <span class="me-1">Preview :</span>
+                                    {{ with .Params.porto.preview }}
+                                        <strong>
+                                            <a href="{{ .link }}" class="text-warning text-decoration-none"> {{ .name }}</a>
+                                        </strong>
+                                    {{ end }}
+                                </div>
+                            </div>
+
+
+                            <img src="{{ .Params.featured_image | default "no-image.webp" | relURL | absURL }}" alt="image {{ .Title }}" class="mb-3">
+                            {{ .Content }}
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- .box-porto -->
+        </div><!-- .col -->
+        {{ end }}
+    </div>
+</div>

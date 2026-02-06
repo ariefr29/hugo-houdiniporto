@@ -1,0 +1,78 @@
+# Skill
+skill:
+  show      : true
+  title     : 'Skills Overview'
+  textTitle : 'Here is a summary of the skills I have, click the bar to see more details:'
+skills:
+- name  : 'Web Devlopment'
+  level : 'Beginner'
+  show  : 
+  - text: 'Website development with WordPress and Hugo.'
+  - text: 'Front-end development using <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong>, and <strong>PHP</strong>.'
+  - text: 'Custom theme creation and design slicing from image to HTML.'
+
+- name  : 'User Experience (UX) & Design'
+  level : 'Advanced'
+  show  :
+  - text: 'Deep understanding of UI/UX design to create intuitive interfaces.'
+  - text: 'Focus on accessibility and responsiveness of design for all devices.'
+
+- name  : 'SEO & Digital Marketing'
+  level : 'Intermediate'
+  show  : 
+  - text: 'SEO optimization to improve site visibility on search engines.'
+  - text: 'Digital marketing strategy using <strong>Google Ads</strong> and <strong>Meta Ads</strong>.'
+
+- name  : 'Technical Skills'
+  level : 'Expert'
+  show  : 
+  - text: 'Version control using Git.'
+  - text: 'Implementation and management of CMS (Content Management System).'
+  - text: 'Ability to resolve technical issues quickly and effectively.'
+
+# - name  :
+#   level :
+#   show  :
+#   - text:
+
+
+
+# Service
+service:
+  show: true
+  title: 'What I Do'
+services:
+- name: 'Web Devlopment'
+  icon: '<iconify-icon icon="hugeicons:web-design-02"></iconify-icon>'
+  text: 'Lorem ipsum dolor sittem ametamn elit, per sed do eiusmoad teimpor sittem elit inuning utsed sittem.'
+- name: 'Web Design'
+  icon: '<iconify-icon icon="hugeicons:web-design-01"></iconify-icon>'
+  text: 'Lorem ipsum dolor sittem ametamn elit, per sed do eiusmoad teimpor sittem elit inuning utsed sittem.'
+- name: 'SEO'
+  icon: '<iconify-icon icon="hugeicons:seo"></iconify-icon>'
+  text: 'Lorem ipsum dolor sittem ametamn elit, per sed do eiusmoad teimpor sittem elit inuning utsed sittem.'
+- name: 'Digital Marketing'
+  icon: '<iconify-icon icon="hugeicons:marketing"></iconify-icon>'
+  text: 'Lorem ipsum dolor sittem ametamn elit, per sed do eiusmoad teimpor sittem elit inuning utsed sittem.'
+# - name:
+#   icon:
+#   text:
+
+
+# Testinomi
+testimoni: 
+  show  : true
+  title : 'Testimonials'
+client: 
+- name: 'John Doe' 
+  img : 'avatar.png'
+  role: 'CEO, Tech Corp'
+  text: 'The service provided is very professional. My website is now faster and looks modern. Highly recommended!'
+- name: 'Jane Smith' 
+  img : ''
+  role: 'Founder, Creative Studio'
+  text: 'The website design was made according to our needs. Very easy to discuss and fast in the process.'
+# - name:
+#   img :
+#   role:
+#   text:

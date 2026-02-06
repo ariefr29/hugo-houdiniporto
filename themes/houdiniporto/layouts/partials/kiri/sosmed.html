@@ -1,0 +1,8 @@
+<div class="sosmed mx-auto d-flex gap-3 fs-4 justify-content-center">
+    {{ range .Site.Data.info.sosmed }}
+        <a href="{{ .link }}" title="{{ .name }}">
+            {{ .icon | safeHTML }}
+        </a>
+    {{ end }}
+</div><!-- .sosmed -->
+<hr class="border-secondary mb-4 mx-auto pb-3"><!-- default hr -->

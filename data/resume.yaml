@@ -1,0 +1,28 @@
+education:
+- name: 'University of Comunication'
+  year: '2021 - 2024'
+  text: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis necessitatibus ratione eum quae iure'  
+- name: 'Highschool of Skill'
+  year: '2018 - 2021'
+  text: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis necessitatibus ratione eum quae iure'
+- name: 'Highschool of Tsanawiyah'
+  year: '2015 - 2018'
+  text: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis necessitatibus ratione eum quae iure'
+# - name:
+#   year:
+#   text:
+
+
+experience:
+- name: 'University of Comunication'
+  year: '2021 - 2024'
+  text: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis necessitatibus ratione eum quae iure'
+- name: 'Highschool of Skill'
+  year: '2018 - 2021'
+  text: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis necessitatibus ratione eum quae iure'
+- name: 'Highschool of Tsanawiyah'
+  year: '2015 - 2018'
+  text: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis necessitatibus ratione eum quae iure'
+# - name:
+#   year:
+#   text:

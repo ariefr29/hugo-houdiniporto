@@ -1,0 +1,10 @@
+<div class="list-info">
+    <ul>
+        {{ range .Site.Data.info.contact }}
+        <li>
+            {{ .icon | safeHTML }}
+            <div class="ms-3"><strong>{{ .name }}</strong>{{ .text }}</div> 
+        </li>
+        {{ end }}
+    </ul>
+</div><!-- .list-info -->

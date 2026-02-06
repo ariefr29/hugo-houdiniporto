@@ -1,0 +1,19 @@
+baseURL = 'https://demotheme.pages.dev/houdiniporto'
+languageCode = 'en-us'
+title = 'HoudiniPorto'
+theme = 'houdiniPorto'
+
+
+enableRobotsTXT = true
+pluralizeListTitles = false
+
+[minify]
+  disableXML = true
+
+[params]
+  description = "Theme HoudiniPorto"
+  author = "HoudiniPorto"
+
+[pagination]
+  pagerSize = 6
+  path = 'page'

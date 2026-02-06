@@ -1,0 +1,24 @@
+<h2 class="w-title h4">Blog</h2>
+<div class="blog lh-base">
+    <div class="row row-cols-1 row-cols-sm-2">
+        {{ $paginator := .Paginate (where .Site.RegularPages "Section" "blog") }}
+        {{ range $paginator.Pages }}
+        <article class="mb-2 animate-zoom">
+            <a href="{{ .Permalink }}" class="cover d-block ratio ratio-16x9 p-4 mb-3">
+                <img src="{{ .Params.featured_image | default "no-image.webp" | relURL | absURL }}" alt="{{ .Title }}">
+            </a>            
+            <div class="meta-info mb-4">
+                <div class="small text-secondary-emphasis mb-1">
+                    <time datetime="{{ .Date }}">{{ .Date.Format "2 January 2006" }}</time>
+                    <span class="mx-1"> • </span>
+                    <span>{{ .ReadingTime }} min read</span>
+                </div>
+                <a href="{{ .Permalink }}" class="text-body text-decoration-none d-block fs-6 fw-semibold">{{ .Title }}</a>
+            </div><!-- .meta-info -->
+        </article>
+        {{ end }}
+    </div><!-- .row -->
+</div><!-- .blog -->
+
+
+<a href="{{ "blog" | relURL }}" aria-label="Go to our blog to read the latest articles">View All Blog</a>
